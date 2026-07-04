@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironside Control de la misión</title>
+    <style>
+        /* Estilo general - Estética Espacial / Dark Academia */
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Contenedor de la Nave Espacial Horizontal */
+        .spacecraft-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 40px 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Bloques de la Nave */
+        .module {
+            position: relative;
+            background: rgba(30, 41, 59, 0.5);
+            border: 2px solid #475569;
+            border-radius: 8px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .module:hover {
+            border-color: #38bdf8;
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-5px);
+        }
+
+        /* 1. Módulo Reactor Nuclear (Acento Térmico naranja) */
+        .reactor {
+            width: 180px;
+            border-color: #f97316;
+        }
+        .reactor:hover {
+            border-color: #ff9d5c;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Lazo primario / Conectores de metal líquido */
+        .pipe-line {
+            width: 40px;
+            height: 6px;
+            background: linear-gradient(90deg, #f97316, #38bdf8);
+        }
+
+        /* 2. Módulo Conversor Brayton */
+        .brayton {
+            width: 160px;
+            border-radius: 50%; /* Forma circular de turbomaquinaria */
+            height: 160px;
+        }
+
+        .structural-truss {
+            width: 120px;
+            height: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                #475569,
+                #475569 5px,
+                transparent 5px,
+                transparent 10px
+            );
+            border-top: 2px solid #475569;
+            border-bottom: 2px solid #475569;
+        }
+
+        /* 3. Shadow Shield (Escudo de Sombra Trapezoidal) */
+        .shadow-shield {
+            width: 50px;
+            height: 0;
+            border-bottom: 120px solid #64748b;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .shield-label {
+            position: absolute;
+            top: 45px;
+            color: #0b0f19;
+            font-weight: bold;
+            font-size: 0.75rem;
+            transform: rotate(-90deg);
+            white-space: nowrap;
+        }
+
+        /* 4. Aviónica y Tanques */
+        .avionics-payload {
+            width: 200px;
+        }
+
+        /* 5. Banco de Propulsores Iónicos (Al descubierto con brillo azul) */
+        .ion-thruster {
+            width: 150px;
+            border-color: #06b6d4;
+            background: linear-gradient(270deg, rgba(6, 182, 212, 0.1), transparent);
+        }
+        .ion-thruster:hover {
+            border-color: #22d3ee;
+            box-shadow: -10px 0 25px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Pluma de escape de Plasma de Criptón */
+        .plasma-beam {
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.8), transparent);
+            border-top-right-radius: 50%;
+            border-bottom-right-radius: 50%;
+            filter: blur(3px);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        /* Etiquetas de los Módulos */
+        .module-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .module-spec {
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        /* Tooltips /datos Técnicos flotantes (Hover) */
+        .tech-card {
+            visibility: hidden;
+            opacity: 0;
+            width: 260px;
+            background-color: #1e293b;
+            color: #f8fafc;
+            text-align: left;
+            border: 1px solid #38bdf8;
+            border-radius: 6px;
+            padding: 12px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%; 
+            left: 50%;
+            transform: translateX(-50%);
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            font-size: 0.75rem;
+            line-height: 1.3;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .module:hover .tech-card {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Animación para el plasma del motor iónico */
+        @keyframes pulse {
+            from { transform: scaleY(0.9); opacity: 0.7; }
+            to { transform: scaleY(1.1); opacity: 1; box-shadow: 5px 0 15px rgba(6, 182, 212, 0.4); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Vector</h1>
+    <p class="subtitle">Maquinaria Expuesta (Pase el mouse por los subsistemas)</p>
+
+    <div class="spacecraft-container">
+        
+        <!-- 1. Reactor Nuclear -->
+        <div class="module reactor">
+            <div class="module-title">REACTOR CORE</div>
+            <div class="module-spec">500 kWt</div>
+            <div class="module-spec">Espectro Rápido</div>
+            <!-- Tooltip Técnico -->
+            <div class="tech-card">
+                <strong>Subsistema Nuclear:</strong><br>
+                • Refrigerado por metal líquido a 1300 K.<br>
+                • Tuberías de aleación refractaria ASTAR-811C[cite: 1].<br>
+                • Mecanismo inerte hasta alcanzar órbita segura (ONU 1992)[cite: 1].
+            </div>
+        </div>
+
+        <div class="pipe-line"></div>
+
+        <!-- 2. Conversor Brayton -->
+        <div class="module brayton">
+            <div class="module-title">CICLO BRAYTON</div>
+            <div class="module-spec">35% Eficiencia[cite: 1]</div>
+            <div class="module-spec">175 kWe Netos[cite: 1]</div>
+            <!-- Tooltip Técnico -->
+            <div class="tech-card">
+                <strong>Conversión de Energía:</strong><br>
+                • Ciclo Brayton Cerrado (CBC)[cite: 1].<br>
+                • Fluido de trabajo: Helio-Xenón[cite: 1].<br>
+                • Transforma el flujo térmico en energía alterna rectificada[cite: 1].
+            </div>
+        </div>
+
+        <div class="structural-truss"></div>
+
+        <!-- 3. Shadow Shield (No es interactivo por hover, es un componente estructural divisor) -->
+        <div class="shadow-shield">
+            <div class="shield-label">SHIELD[cite: 1]</div>
+            <div class="tech-card" style="visibility: visible; opacity: 0; bottom: 125%;"></div> <!-- placeholder -->
+        </div>
+
+        <div class="structural-truss" style="width: 60px;"></div>
+
+        <!-- 4. Aviónica e Instrumentos -->
+        <div class="module avionics-payload">
+            <div class="module-title">SUITE CIENTÍFICA</div>
+            <div class="module-spec">Masa: 1200 kg[cite: 1]</div>
+            <div class="module-spec">GNC & Telemetría[cite: 1]</div>
+            <!-- Tooltip Técnico -->
+            <div class="tech-card">
+                <strong>Carga Útil Avanzada:</strong><br>
+                • Espectrómetros de rayos gamma/neutrones y magnetómetros[cite: 1].<br>
+                • Protegido de la radiación por un escudo cónico de LiH y Tungsteno[cite: 1].<br>
+                • Ubicado a +15m de distancia del núcleo activo[cite: 1].
+            </div>
+        </div>
+
+        <div class="pipe-line" style="background: #06b6d4;"></div>
+
+        <!-- 5. Propulsor Iónico -->
+        <div class="module ion-thruster">
+            <div class="module-title">BANCO IÓNICO</div>
+            <div class="module-spec">Propelente: Kr[cite: 1]</div>
+            <div class="module-spec">Isp: 3452 s[cite: 1]</div>
+            <!-- Tooltip Técnico -->
+            <div class="tech-card">
+                <strong>Propulsión Eléctrica:</strong><br>
+                • Rejillas electroestáticas de Molibdeno puro[cite: 1].<br>
+                • Voltaje nominal: 2500 V con Criptón de alta viabilidad lograda[cite: 1].<br>
+                • Mitigación activa contra erosión por sputtering (+45.000 h)[cite: 1].
+            </div>
+        </div>
+
+        <!-- Pluma de Escape -->
+        <div class="plasma-beam"></div>
+
+    </div>
+
+</body>
+</html>
