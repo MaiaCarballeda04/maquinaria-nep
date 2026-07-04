@@ -3,230 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ironside Team - Propulsión Nuclear Eléctrica</title>
+    <title>Ironside Team - Control de Misión 3D</title>
     <style>
         body {
-            background-color: #05070f;
-            color: #a6adbb;
-            font-family: 'Courier New', Courier, monospace;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        /* Encabezado con Identidad del Equipo */
-        .brand-header {
-            text-align: center;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 20px;
-            width: 100%;
-            max-width: 900px;
-        }
-
-        .team-name {
-            color: #f43f5e;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
             margin: 0;
-            font-weight: bold;
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
         }
 
-        .project-title {
-            color: #06b6d4;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 1.6rem;
-            margin: 10px 0 5px 0;
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
-        }
-
-        .mission-target {
-            color: #94a3b8;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        /* Contenedor Principal del Motor al Descubierto */
-        .thruster-blueprint {
-            display: flex;
-            align-items: center;
-            background: radial-gradient(circle, #0f172a 0%, #020617 100%);
-            border: 1px dashed #0891b2;
-            border-radius: 16px;
-            padding: 60px 40px;
-            position: relative;
-            box-shadow: inset 0 0 40px rgba(6, 182, 212, 0.1);
-            max-width: 900px;
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        /* Componentes Internos del Motor */
-        .component {
-            position: relative;
-            border: 2px solid #334155;
-            height: 190px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: help;
-        }
-
-        /* 1. Inyector de Propelente */
-        .injector {
-            width: 90px;
-            border-radius: 8px 0 0 8px;
-            background: rgba(30, 41, 59, 0.6);
-            border-right: none;
-        }
-        .injector:hover {
-            border-color: #f43f5e;
-            box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
-        }
-
-        /* 2. Cámara de Ionización por Bombardeo */
-        .discharge-chamber {
-            width: 280px;
-            background: rgba(15, 23, 42, 0.8);
-            border-right: none;
-            position: relative;
-        }
-        
-        .discharge-chamber::before {
-            content: 'CONFINAMIENTO MAGNÉTICO (NEODIMIO)';
+        /* Interfaz de telemetría superpuesta */
+        .telemetry-overlay {
             position: absolute;
-            top: 0; width: 100%; height: 18px;
-            background: #1e293b; border-bottom: 2px solid #475569;
-            font-size: 0.55rem; text-align: center; color: #94a3b8;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .discharge-chamber:hover {
-            border-color: #a855f7;
-            box-shadow: inset 0 0 30px rgba(168, 85, 247, 0.3);
-        }
-
-        /* 3. Rejillas Electroestáticas Dobles */
-        .electrostatic-grids {
-            width: 35px;
-            background: repeating-linear-gradient(
-                90deg,
-                #06b6d4,
-                #06b6d4 4px,
-                transparent 4px,
-                transparent 12px
-            );
-            border: 2px solid #06b6d4;
-            height: 230px; 
-            z-index: 2;
-        }
-        .electrostatic-grids:hover {
-            border-color: #22d3ee;
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.7);
-        }
-
-        /* Pluma de Plasma de Criptón Acelerada */
-        .plasma-output {
-            width: 220px;
-            height: 130px;
-            background: linear-gradient(90deg, rgba(6, 182, 212, 0.85) 0%, rgba(168, 85, 247, 0.3) 55%, transparent 100%);
-            filter: blur(4px);
-            border-radius: 0 100px 100px 0;
-            opacity: 0.15;
-            transition: all 0.5s ease;
-        }
-        .thruster-blueprint:hover .plasma-output {
-            opacity: 1;
-            transform: scaleY(1.05);
-        }
-
-        /* Info Técnica Flotante (Hover) */
-        .tech-overlay {
-            position: absolute;
-            visibility: hidden;
-            opacity: 0;
-            background: #0f172a;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.75);
             border: 1px solid #06b6d4;
-            padding: 15px;
+            padding: 20px;
             border-radius: 8px;
-            width: 300px;
-            font-size: 0.75rem;
-            bottom: -130px;
-            left: 50%;
-            transform: translateX(-50%);
-            transition: all 0.3s ease;
-            z-index: 5;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-            color: #f1f5f9;
-            line-height: 1.35;
-        }
-        .component:hover .tech-overlay {
-            visibility: visible;
-            opacity: 1;
-            bottom: -105px;
+            max-width: 320px;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
         }
 
-        .label {
+        .team-badge {
+            color: #f43f5e;
             font-size: 0.75rem;
             font-weight: bold;
-            text-align: center;
-            letter-spacing: 1px;
-            line-height: 1.2;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
 
-        .footnote {
-            margin-top: 130px;
-            font-size: 0.7rem;
-            color: #4b5563;
+        h1 {
+            font-size: 1.4rem;
+            margin: 5px 0;
+            color: #38bdf8;
+            text-transform: uppercase;
+        }
+
+        .data-stream {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            color: #22d3ee;
+            font-weight: bold;
+        }
+
+        /* Instrucciones para el usuario */
+        .controls-hint {
+            position: absolute;
+            bottom: 20px;
             text-align: center;
-            max-width: 600px;
+            width: 100%;
+            font-size: 0.75rem;
+            color: #475569;
+            z-index: 10;
+            letter-spacing: 1px;
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-    <div class="brand-header">
-        <div class="team-name">IRONSIDE TEAM // GANADOR REGIONAL</div>
-        <div class="project-title">Arquitectura NEP - Vista del Propulsor</div>
-        <div class="mission-target">Misión Científica Automatizada al Asteroide 16 Psyche</div>
+    <div class="telemetry-overlay">
+        <div class="team-badge">Ironside Team // Comando Galáctico</div>
+        <h1>Vector NEP 3D</h1>
+        <div class="data-stream">
+            • Destino: <span class="highlight">16 Psyche</span><br>
+            • Trayectoria: Espiral de baja aceleración<br>
+            • Propelente: <span class="highlight">Criptón Ionizado (Kr⁺)</span><br>
+            • Diferencial de Rejillas: 2500 V<br>
+            • Velocidad de Escape: 33,85 km/s<br>
+            • Núcleo Térmico: Espectro Rápido (500 kWt)
+        </div>
     </div>
 
-    <div class="thruster-blueprint">
-        
-        <div class="component injector">
-            <div class="label" style="color: #f43f5e; transform: rotate(-90deg); white-space: nowrap;">SISTEMA INYECTOR</div>
-            <div class="tech-overlay">
-                <strong style="color: #f43f5e;">Inyección de Criptón (Kr)</strong><br>
-                Regula el caudal másico del propelente desde los tanques de almacenamiento criogénico del **Ironside Vector**. Alimenta de forma continua la cavidad de descarga para estabilizar el empuje nominal a lo largo de los 2,1 años de tránsito activo hacia Psyche.
-            </div>
-        </div>
+    <div class="controls-hint">Mueva el mouse para rotar el vector Ironside en el espacio profundo</div>
 
-        <div class="component discharge-chamber">
-            <div class="label" style="color: #a855f7;">CÁMARA DE IONIZACIÓN<br><span style="font-size:0.6rem; color:#64748b;">(BOMBARDEO DE ELECTRONES)</span></div>
-            <div class="tech-overlay">
-                <strong style="color: #a855f7;">Generación de Plasma Catódico</strong><br>
-                Un cátodo hueco emite electrones de alta energía que colisionan con el Criptón inyectado. Este proceso arranca los electrones periféricos de los átomos del gas, generando un plasma de iones positivos ($Kr^+$) confinado de forma magnética por los anillos perimetrales.
-            </div>
-        </div>
+    <script>
+        // --- 1. CONFIGURACIÓN DE LA ESCENA ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
 
-        <div class="component electrostatic-grids">
-            <div class="tech-overlay" style="width: 320px;">
-                <strong style="color: #06b6d4;">Óptica de Rejillas (NASA NEXT Heritage)</strong><br>
-                Conjunto de dos mallas alineadas de **Molibdeno puro**, seleccionadas en la matriz de riesgos de **Ironside** para mitigar la erosión por *sputtering*. La rejilla aceleradora aplica un diferencial de **2500 V**, eyectando los iones a una velocidad de escape de 33,85 km/s y logrando un $I_{sp}$ de 3452 segundos.
-            </div>
-        </div>
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 8;
 
-        <div class="plasma-output"></div>
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
 
-    </div>
+        // --- 2. ILUMINACIÓN ESTILO NASA ---
+        const ambientLight = new THREE.AmbientLight(0x334155, 1.5);
+        scene.add(ambientLight);
 
-    <div class="footnote">
-        Modelado de sub-sistemas electroestáticos bajo especificaciones técnicas de la arquitectura NEP Ironside. Referencias y fundamentación física detalladas en el archivo README del repositorio oficial.
-    </div>
+        const directionalLight = new THREE.DirectionalLight(0x38bdf8, 2);
+        directionalLight.position.set(5, 10, 7);
+        scene.add(directionalLight);
 
+        // --- 3. CREACIÓN DEL CAMPO DE ESTRELLAS (FONDO) ---
+        const starsGeometry = new THREE.BufferGeometry();
+        const starsCount = 1200;
+        const starPositions = new Float32Array(starsCount * 3);
+
+        for(let i = 0; i < starsCount * 3; i++) {
+            starPositions[i] = (Math.random() - 0.5) * 100;
+        }
+        starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.05 });
+        const starField = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(starField);
+
+        // --- 4. MODELADO TRIDIMENSIONAL DEL VECTOR IRONSIDE ---
+        const ironsideGroup = new THREE.Group();
+
+        // Bloque A: Núcleo del Reactor (Cilindro trasero texturizado pesado)
+        const reactorGeo = new THREE.CylinderGeometry(0.5, 0.5, 1.2, 16);
+        const reactorMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.8 });
+        const reactor = new THREE.Mesh(reactorGeo, reactorMat);
+        reactor.position.x = -2.5;
+        reactor.rotation.z = Math.PI / 2;
+        ironsideGroup.add(reactor);
+
+        // Bloque B: Escudo de Sombra (Cono truncado protector de radiación)
+        const shieldGeo = new THREE.CylinderGeometry(0.6, 0.2, 0.4, 16);
+        const shieldMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.3 });
+        const shield = new THREE.Mesh(shieldGeo, shieldMat);
+        shield.position.x = -1.7;
+        shield.rotation.z = Math.PI / 2;
+        ironsideGroup.add(shield);
+
+        // Bloque C: Paneles Radiadores de Disipación (Estructuras planas a los lados)
+        const radiatorGeo = new THREE.BoxGeometry(2, 0.05, 2.5);
+        const radiatorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7, wireframe: false });
+        const radiator1 = new THREE.Mesh(radiatorGeo, radiatorMat);
+        radiator1.position.set(-0.5, 0, 0);
+        ironsideGroup.add(radiator1);
+
+        // Bloque D: Cuerpo de la Sonda y Suite Científica (Cilindro principal central)
+        const bodyGeo = new THREE.CylinderGeometry(0.4, 0.4, 2.2, 16);
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        body.position.x = 1.6;
+        body.rotation.z = Math.PI / 2;
+        ironsideGroup.add(body);
+
+        // Bloque E: Banco de Motores Iónicos (Anillo de propulsión delantero expuesto)
+        const thrusterGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.4, 16);
+        const thrusterMat = new THREE.MeshStandardMaterial({ color: 0x0891b2, metalness: 0.9 });
+        const thruster = new THREE.Mesh(thrusterGeo, thrusterMat);
+        thruster.position.x = 2.9;
+        thruster.rotation.z = Math.PI / 2;
+        ironsideGroup.add(thruster);
+
+        // Bloque F: Haz de Plasma de Criptón Acelerado (Cono translúcido brillante de escape)
+        const plasmaGeo = new THREE.ConeGeometry(0.4, 1.8, 16);
+        const plasmaMat = new THREE.MeshBasicMaterial({ 
+            color: 0x22d3ee, 
+            transparent: true, 
+            opacity: 0.6,
+            wireframe: true // Estilo de malla de computación de la NASA
+        });
+        const plasma = new THREE.Mesh(plasmaGeo, plasmaMat);
+        plasma.position.set(4, 0, 0);
+        plasma.rotation.z = -Math.PI / 2;
+        ironsideGroup.add(plasma);
+
+        scene.add(ironsideGroup);
+
+        // --- 5. INTERACCIÓN DINÁMICA CON EL MOUSE ---
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) - 0.5;
+            mouseY = (event.clientY / window.innerHeight) - 0.5;
+        });
+
+        // --- 6. CICLO DE ANIMACIÓN (LOOP PRINCIPAL) ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Suavizado en la rotación según la posición del cursor
+            ironsideGroup.rotation.y += (mouseX * 2.5 - ironsideGroup.rotation.y) * 0.05;
+            ironsideGroup.rotation.z += (mouseY * 1.5 - ironsideGroup.rotation.z) * 0.05;
+
+            // Simulación del pulso del motor iónico en el vacío
+            const time = Date.now() * 0.005;
+            plasma.scale.x = 1 + Math.sin(time) * 0.08;
+            plasma.scale.z = 1 + Math.sin(time) * 0.08;
+
+            // Rotación sutil de las estrellas de fondo para dar sensación de órbita
+            starField.rotation.y += 0.0005;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Ajuste elástico al cambiar el tamaño de la ventana
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
 </body>
 </html>
